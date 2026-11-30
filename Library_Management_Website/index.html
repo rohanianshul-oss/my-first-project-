@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="A simple front-end library management website." />
+  <title>LibraDesk | Library Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="LibraDesk home">
+        <span class="brand-mark">L</span>
+        <span>Libra<span class="brand-light">Desk</span><small>LIBRARY WORKSPACE</small></span>
+      </a>
+      <div class="side-label">WORKSPACE</div>
+      <nav class="nav-menu" aria-label="Main navigation">
+        <button class="nav-item active" data-view="dashboard"><span class="nav-icon">▦</span> Dashboard</button>
+        <button class="nav-item" data-view="books"><span class="nav-icon">▤</span> Book collection</button>
+        <button class="nav-item" data-view="loans"><span class="nav-icon">↗</span> Issued books</button>
+      </nav>
+      <div class="sidebar-note">
+        <div class="note-icon">✦</div>
+        <strong>Keep your library organised</strong>
+        <p>Track books and lending activity from one simple workspace.</p>
+      </div>
+      <div class="profile">
+        <div class="avatar">AD</div>
+        <div><strong>Library Admin</strong><small>Administrator</small></div>
+        <span class="profile-dots">•••</span>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Open navigation">☰</button>
+        <div class="breadcrumb">Workspace <span>/</span> <strong id="breadcrumbCurrent">Dashboard</strong></div>
+        <div class="top-actions">
+          <span class="today-label" id="todayLabel"></span>
+          <div class="top-avatar">AD</div>
+        </div>
+      </header>
+
+      <section class="view active-view" id="dashboardView">
+        <div class="page-heading">
+          <div><p class="eyebrow">OVERVIEW</p><h1>Good day, Admin <span class="wave">✦</span></h1><p class="subheading">Here’s what’s happening in your library today.</p></div>
+          <button class="primary-btn" id="addBookTop"><span>＋</span> Add a book</button>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-top"><span>Total books</span><span class="stat-icon lavender">▤</span></div><strong id="totalBooks">0</strong><small><span class="positive">●</span> Books in your collection</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Available books</span><span class="stat-icon mint">✓</span></div><strong id="availableBooks">0</strong><small>Ready to be borrowed</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Currently issued</span><span class="stat-icon peach">↗</span></div><strong id="issuedBooks">0</strong><small>Books with readers</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Overdue books</span><span class="stat-icon rose">◷</span></div><strong id="overdueBooks">0</strong><small>Past their return date</small></article>
+        </div>
+
+        <div class="dashboard-grid">
+          <section class="panel collection-panel">
+            <div class="panel-heading"><div><h2>Recently added</h2><p>Your latest books in the collection</p></div><button class="text-btn" data-goto="books">View all <span>→</span></button></div>
+            <div class="table-wrap"><table><thead><tr><th>BOOK DETAILS</th><th>CATEGORY</th><th>STATUS</th></tr></thead><tbody id="recentBooksBody"></tbody></table></div>
+          </section>
+          <section class="panel quick-panel">
+            <div class="panel-heading"><div><h2>Quick actions</h2><p>Common library tasks</p></div></div>
+            <button class="quick-action" id="quickAdd"><span class="quick-icon purple">＋</span><span><strong>Add new book</strong><small>Add a title to your collection</small></span><b>→</b></button>
+            <button class="quick-action" id="quickIssue"><span class="quick-icon orange">↗</span><span><strong>Issue a book</strong><small>Lend a book to a reader</small></span><b>→</b></button>
+            <button class="quick-action" data-goto="loans"><span class="quick-icon green">↩</span><span><strong>Manage returns</strong><small>Review currently issued books</small></span><b>→</b></button>
+            <div class="tip-box"><span>✦</span><p><strong>Helpful tip</strong><br>Use the search bar to quickly find a book by title, author or category.</p></div>
+          </section>
+        </div>
+        <div class="footer-note">LibraDesk <span>•</span> Front-end learning project</div>
+      </section>
+
+      <section class="view" id="booksView">
+        <div class="page-heading">
+          <div><p class="eyebrow">YOUR LIBRARY</p><h1>Book collection</h1><p class="subheading">Browse, search and manage your library catalogue.</p></div>
+          <button class="primary-btn" id="addBookButton"><span>＋</span> Add a book</button>
+        </div>
+        <section class="panel">
+          <div class="toolbar">
+            <div class="search-box"><span>⌕</span><input id="bookSearch" type="search" placeholder="Search title, author or category..." /></div>
+            <select id="categoryFilter" aria-label="Filter by category"><option value="">All categories</option></select>
+            <select id="statusFilter" aria-label="Filter by status"><option value="">All statuses</option><option>Available</option><option>Issued</option></select>
+          </div>
+          <div class="table-wrap"><table><thead><tr><th>BOOK DETAILS</th><th>BOOK ID</th><th>CATEGORY</th><th>STATUS</th><th>ACTIONS</th></tr></thead><tbody id="booksTableBody"></tbody></table></div>
+          <div class="table-foot"><span id="bookCountText">Showing 0 books</span><span>Changes are saved in this browser</span></div>
+        </section>
+        <div class="footer-note">LibraDesk <span>•</span> Front-end learning project</div>
+      </section>
+
+      <section class="view" id="loansView">
+        <div class="page-heading">
+          <div><p class="eyebrow">CIRCULATION</p><h1>Issued books</h1><p class="subheading">Keep track of books borrowed by readers.</p></div>
+          <button class="primary-btn" id="issueBookButton"><span>↗</span> Issue a book</button>
+        </div>
+        <section class="panel">
+          <div class="panel-heading loan-heading"><div><h2>Loan register</h2><p>Active and overdue book loans</p></div><div class="search-box compact"><span>⌕</span><input id="loanSearch" type="search" placeholder="Search reader or book..." /></div></div>
+          <div class="table-wrap"><table><thead><tr><th>BOOK</th><th>READER</th><th>ISSUED ON</th><th>DUE DATE</th><th>STATUS</th><th>ACTION</th></tr></thead><tbody id="loansTableBody"></tbody></table></div>
+          <div class="table-foot"><span id="loanCountText">0 active loans</span><span>Return a book to make it available again</span></div>
+        </section>
+        <div class="footer-note">LibraDesk <span>•</span> Front-end learning project</div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="bookModal" role="dialog" aria-modal="true" aria-labelledby="bookModalTitle">
+    <form class="modal" id="bookForm">
+      <div class="modal-heading"><div><p class="eyebrow">COLLECTION</p><h2 id="bookModalTitle">Add a new book</h2><p>Enter the basic details of the book.</p></div><button type="button" class="close-btn" data-close="bookModal" aria-label="Close">×</button></div>
+      <input type="hidden" id="editBookId" />
+      <label>Book title <input id="bookTitle" required maxlength="80" placeholder="e.g. The Alchemist" /></label>
+      <div class="form-row"><label>Author <input id="bookAuthor" required maxlength="60" placeholder="Author name" /></label><label>Category <select id="bookCategory" required><option value="">Choose category</option><option>Fiction</option><option>Science</option><option>Technology</option><option>History</option><option>Education</option><option>Biography</option><option>Literature</option><option>Other</option></select></label></div>
+      <label>ISBN / Book reference <input id="bookIsbn" maxlength="30" placeholder="Optional reference number" /></label>
+      <div class="modal-actions"><button type="button" class="secondary-btn" data-close="bookModal">Cancel</button><button class="primary-btn" type="submit">Save book</button></div>
+    </form>
+  </div>
+
+  <div class="modal-backdrop" id="issueModal" role="dialog" aria-modal="true" aria-labelledby="issueModalTitle">
+    <form class="modal" id="issueForm">
+      <div class="modal-heading"><div><p class="eyebrow">CIRCULATION</p><h2 id="issueModalTitle">Issue a book</h2><p>Record who is borrowing this book.</p></div><button type="button" class="close-btn" data-close="issueModal" aria-label="Close">×</button></div>
+      <label>Select available book <select id="issueBookSelect" required></select></label>
+      <label>Reader name <input id="readerName" required maxlength="60" placeholder="Enter student / reader name" /></label>
+      <div class="form-row"><label>Issue date <input id="issueDate" type="date" required /></label><label>Due date <input id="dueDate" type="date" required /></label></div>
+      <div class="modal-actions"><button type="button" class="secondary-btn" data-close="issueModal">Cancel</button><button class="primary-btn" type="submit">Confirm issue</button></div>
+    </form>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
